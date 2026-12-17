@@ -1,7 +1,8 @@
-import model.Cliente;
+package model;
 
 public class Veiculo {
 
+    private int id;
     private String marca;
     private String modelo;
     private String placa;
@@ -16,15 +17,27 @@ public class Veiculo {
         this.cliente = cliente;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public String getMarca() {
+        return marca;
+    }
+
+    public String getModelo() {
+        return modelo;
+    }
+
     public String getPlaca() {
         return placa;
     }
 
-    public void exibirDados() {
-        System.out.println("Marca: " + marca);
-        System.out.println("Modelo: " + modelo);
-        System.out.println("Placa: " + placa);
-        System.out.println("Ano: " + ano);
-        System.out.println("Proprietário: " + cliente.getNome());
+    public int getAno() {
+        return ano;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
     }
 }
