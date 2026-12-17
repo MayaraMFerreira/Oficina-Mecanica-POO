@@ -1,7 +1,7 @@
 package dao;
 
 import lib.ConexaoBD;
-import model.Pagamento;
+import model.*;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -48,13 +48,13 @@ public class Pagamentodao {
 
             while (resultado.next()) {
 
-                model.Cliente cliente = new model.Cliente(
+                Cliente cliente = new Cliente(
                         resultado.getString("nome"),
                         resultado.getString("cpf"),
                         resultado.getString("telefone")
                 );
 
-                model.Veiculo veiculo = new model.Veiculo(
+                Veiculo veiculo = new Veiculo(
                         resultado.getString("marca"),
                         resultado.getString("modelo"),
                         resultado.getString("placa"),
@@ -66,14 +66,14 @@ public class Pagamentodao {
                 String descricao = resultado.getString("descricao");
                 double valorServico = resultado.getDouble("valor_servico");
 
-                model.Servico servico;
+                Servico servico;
 
 
                 if ("Preventivo".equals(tipo)) {
-                    servico = new model.ServicoPreventivo(
+                    servico = new ServicoPreventivo(
                             descricao, valorServico, veiculo);
                 } else {
-                    servico = new model.ServicoCorretivo(
+                    servico = new ServicoCorretivo(
                             descricao, valorServico, veiculo);
                 }
 
